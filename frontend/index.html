@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Арканоид</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="app" id="top-menu">
+    <header class="app-header">
+        <h1>Арканоид</h1>
+        <button id="btn-settings" class="btn-icon" title="Настройки управления">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+        </button>
+    </header>
+
+    <section class="panel">
+        <form id="start-form" class="form" novalidate>
+            <label>
+                Имя игрока
+                <input type="text" id="input-name" maxlength="50" required autofocus>
+            </label>
+            <label>
+                Время игры (мм:сс)
+                <input type="text" id="input-timer" value="02:00" required>
+            </label>
+            <label>
+                Количество попыток
+                <input type="number" id="input-lives" min="1" max="10" value="3" required>
+            </label>
+            <button type="submit" id="btn-start" class="btn btn-primary" disabled>Начать игру</button>
+            <p id="start-error" class="error" hidden></p>
+            <p class="hint">Имя <code>tester</code> включает тестовый режим.</p>
+        </form>
+    </section>
+
+    <section class="panel leaderboard">
+        <h2>Таблица лидеров</h2>
+        <div class="lb-header">
+            <span>Место / Игрок</span>
+            <span>Очки</span>
+            <span>Время</span>
+            <span>Потрачено жизней</span>
+        </div>
+        <div id="leaderboard-list" class="lb-list"></div>
+    </section>
+
+    <section class="game-area" id="game-area">
+        <div class="hud">
+            <div class="hud-item"><span class="hud-label">Игрок</span><span id="hud-name">—</span></div>
+            <div class="hud-item"><span class="hud-label">Очки</span><span id="hud-score">0</span></div>
+            <div class="hud-item"><span class="hud-label">Попытки</span><span id="hud-lives">3</span></div>
+            <div class="hud-item"><span class="hud-label">Время</span><span id="hud-timer">02:00</span></div>
+            <button id="btn-pause" class="btn" disabled>Пауза</button>
+            <button id="btn-exit" class="btn" disabled title="Доступно только на паузе">Выйти</button>
+        </div>
+        <div class="canvas-container">
+            <canvas id="canvas" width="720" height="560"></canvas>
+        </div>
+    </section>
+</main>
+
+<div id="settings-modal" class="modal" hidden>
+    <div class="modal-content settings-content">
+        <h2>Настройки управления</h2>
+        
+        <div class="settings-group">
+            <h3>Движение ракетки</h3>
+            <div class="keys-setup">
+                <label>Влево: <input type="text" class="key-input" id="key-left" readonly value="ArrowLeft"></label>
+                <label>Вправо: <input type="text" class="key-input" id="key-right" readonly value="ArrowRight"></label>
+            </div>
+        </div>
+        
+        <div class="settings-group">
+            <h3>Управление игрой</h3>
+            <div class="keys-setup">
+                <label>Пауза: <input type="text" class="key-input" id="key-pause" readonly value="Escape"></label>
+                <label>Рестарт: <input type="text" class="key-input" id="key-restart" readonly value="KeyR"></label>
+            </div>
+        </div>
+        
+        <p class="hint" style="margin-bottom: 20px;">Кликните по полю ввода и нажмите нужную клавишу.</p>
+        
+        <div class="modal-actions">
+            <button id="btn-settings-close" class="btn btn-primary">Готово</button>
+        </div>
+    </div>
+</div>
+
+<div id="game-over-modal" class="modal" hidden>
+    <div class="modal-content">
+        <h1 id="end-title">Игра окончена</h1>
+        <p id="end-message" class="subtitle"></p>
+        <p class="end-score">Ваш результат: <strong id="end-score">0</strong></p>
+        <div class="modal-actions">
+            <button id="btn-modal-restart" class="btn btn-primary">Играть заново</button>
+            <button id="btn-modal-close" class="btn">В меню</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+.env
+*.exe
+backend/server
+backend/arkanoid
